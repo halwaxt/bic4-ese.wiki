@@ -8,7 +8,7 @@
   Im ersten Schritt wird z.B. über einen Mikroschalter (https://de.wikipedia.org/wiki/Mikroschalter) Beginn/Ende einer Runde festgestellt. Die Rundenzeit wird durch Differenzbildung von zwei Timestamps berechnet und ausgegeben.
 
 3. __Kommunikation ausgehend__:
-  Über einen geeigneten Kanal (UPD) werden die Timestamps der "Sensorauslösung" publiziert.
+  Über einen geeigneten Kanal (UDP) werden die Timestamps der "Sensorauslösung" publiziert.
 
 4. __Kommunikation eingehend (TCP oder UDP)__:
   Die Leistungswerte für die nächste Runde werden empfangen und an den PWM Controller übergeben.
