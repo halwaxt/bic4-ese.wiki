@@ -1,5 +1,5 @@
 # Idee
-Im ersten Schritt werden die Werte der Sensoren (rein mechanisch, magnetisch oder licht-basierend) vom "Sensor Reader" gepollt. Gleichzeitig versorgt der Sensor Reader (oder der Sensor selber?) den PWM Controller mit der Information, welche Schranke soeben durchbrochen wurde (auf Basis dieser Information "switcht" der PWM Controller zu den richtigen Sektoren-Daten).
+Im ersten Schritt werden die Werte der Sensoren (rein mechanisch, [magentisch](https://www.conrad.at/de/reed-kontakt-1-schliesser-200-vdc-140-vac-1-a-10-w-pic-ms-328-3-503533.html) oder [licht-basierend](http://physicalcomputing.at/epages/f46ab952-295a-4f65-8ffa-38a4b8eec267.sf/de_DE/?ObjectPath=/Shops/f46ab952-295a-4f65-8ffa-38a4b8eec267/Products/A-10722)) vom "Sensor Reader" gepollt. Gleichzeitig versorgt der Sensor Reader (oder der Sensor selber?) den PWM Controller mit der Information, welche Schranke soeben durchbrochen wurde (auf Basis dieser Information "switcht" der PWM Controller zu den richtigen Sektoren-Daten).
 Die Sensor-Daten werden im "Sensor Reader" gehalten und mit den Timestamps angereichert ("Start" = "End" vom letzten Sensor, "End" = Zeitpunkt d. Interrupts d. Sensors). Nach dem Drücken des "Start" Buttons werden die Daten mit der aktuellen Runden-Information angereichert und an das Brain weitergeleitet.
 
 # Basisfunktionalität
