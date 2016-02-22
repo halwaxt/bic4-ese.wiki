@@ -12,5 +12,6 @@ Der Track Writer empfängt über einen geeigneten Mechanismus (Queue/Mailbox) Le
 Der Track Endpoint lauscht via TCP (UDP?) auf eingehende __PowerTracks__ und stellt diese über eine Queue/Mailbox dem TrackWriter zur Verfügung. 
 
 PowerTrack
+
     id: ein Byte um die Sollwerte zu identifizieren
     Array[1..Anzahl der Sensoren]: Prozentwert für die Leitungssteuerung
