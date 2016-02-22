@@ -1,0 +1,11 @@
+Der Trafo liefert etw 15V. Im Original wird mit einem seriellen Handregler die Spannung am Auto zwischen 0 und der max. Spannung reguliert. Mit einer PWM liegt immer die volle Spannung an, aber eben nicht immer :-)
+
+###PWM Controller
+Der PWM Controller steuert den Motor Controller (Booster Pack DRV8848) und funktioniert __rundenbasiert__ (Track). Er hat Zugriff auf zwei Datenstrukturen, die die aktuelle und die nächste Runde repräsentieren. Zu einer Zeit ist vom Controller immer eine Datenstruktur gesperrt, die andere kann von einem anderen Task beschrieben werden (Mutex ?). 
+
+Nach Ablauf einer Runde versucht der PWM Controller __die andere__ Datenstruktur zu sperren und deren Leistungsvorgaben umzusetzen. Gelingt das nicht, bleibt es bei der vorherigen Struktur.
+
+###Track Writer
+
+Der Track Writer empfängt über 
+
