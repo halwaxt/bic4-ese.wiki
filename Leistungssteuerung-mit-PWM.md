@@ -15,3 +15,5 @@ PowerTrack
 
     id: ein Byte um die Sollwerte zu identifizieren
     Array[1..Anzahl der Sensoren]: Prozentwert für die Leitungssteuerung
+
+Die id ist wichtig, um später die gemessenen "ist" Werte (Timestamps) mit den "soll" Werten des Power Tracks vergleichen zu können.
