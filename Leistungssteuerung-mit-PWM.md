@@ -7,7 +7,7 @@ In der ersten Version soll das Auto mit einem durchschnittlichen Leistungswert (
 #Erweiterung
 Sobald die Basisvariante funktioniert, können weitere Schritte zur Verfeinerung des Konzepts unternommen werden.
 ##PWM Controller
-Der PWM Controller steuert den  und funktioniert __rundenbasiert__ (Track). Er hat Zugriff auf zwei Datenstrukturen (Trackstore), die die aktuelle und die nächste Runde repräsentieren. Zu einer Zeit ist vom Controller immer eine Datenstruktur gesperrt, die andere kann von einem anderen Task beschrieben werden (Mutex ?). 
+Der PWM Controller steuert den Motor Controller und funktioniert __rundenbasiert__ (Track). Er hat Zugriff auf zwei Datenstrukturen (TrackStores EVEN und ODD), die die aktuelle und die nächste Runde repräsentieren. Zu einer Zeit ist vom Controller immer eine Datenstruktur gesperrt, die andere kann von einem anderen Task beschrieben werden (Mutex ?). 
 
 Nach Ablauf einer Runde versucht der PWM Controller __die andere__ Datenstruktur zu sperren und deren Leistungsvorgaben umzusetzen. Gelingt das nicht, bleibt es bei der vorherigen Struktur.
 
