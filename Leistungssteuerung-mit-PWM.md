@@ -2,7 +2,9 @@
 Der Trafo der Bahn liefert etwa 15V. Im Original wird mit einem seriellen Handregler die Spannung am Auto zwischen 0 und der max. Spannung reguliert. Mit einer PWM liegt zwar immer die volle Spannung an, aber eben nicht immer :-). 
 
 #Basics
-In der ersten Version soll das Auto mit einem durchschnittlichen Leistungswert (z.B. 70%) betrieben werden und konstant im Kreis fahren. Über den Motor Controller (Booster Pack DRV8848 oder DRV8301) steuert das Tiva Board über PWM das Auto. Der Wert kann z.B. durch Tastendruck zwischen 50% und 90% variiert werden.
+In der ersten Version soll das Auto mit einem durchschnittlichen Leistungswert (z.B. 70%) betrieben werden und konstant im Kreis fahren. Über den Motor Controller (Booster Pack BOOSTXL-DRV8301) steuert das Tiva Board über PWM das Auto. Der Wert kann z.B. durch Tastendruck zwischen 50% und 90% variiert werden.
+
+Das zur Verfügung stehende Booster Pack [BoosterPackXL-DVR8301-CB](http://www.ti.com/tool/BOOSTXL-DRV8301?keyMatch=boostxl%20drv8301&tisearch=Search-EN-Everything) ist für dreiphasige bürstenlose Gleichstrommotoren gebaut. Der Carrera Motor ist aber ein Bürstenmotor, darum wird nur eine Phase verwendet. 
 
 #Erweiterung
 Sobald die Basisvariante funktioniert, können weitere Schritte zur Verfeinerung des Konzepts unternommen werden.
