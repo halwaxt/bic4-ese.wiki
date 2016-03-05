@@ -6,3 +6,5 @@ Die Kernkomponenten sind folgende:
 * Leistungssteurung: Diese erfolgt mittels PWM. Siehe [Artikel](https://github.com/halwaxt/bic4-ese/wiki/Leistungssteuerung-mit-PWM)
 * Sensorik : Siehe [Artikel](https://github.com/halwaxt/bic4-ese/wiki/Sensorik)
 * Brain: Siehe [Artikel](https://github.com/halwaxt/bic4-ese/wiki/Brain)
+
+
