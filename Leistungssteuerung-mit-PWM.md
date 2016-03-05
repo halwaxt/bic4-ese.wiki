@@ -4,7 +4,7 @@ Der Trafo der Bahn liefert etwa 15V. Im Original wird mit einem seriellen Handre
 #Basics
 In der ersten Version soll das Auto mit einem durchschnittlichen Leistungswert (z.B. 70%) betrieben werden und konstant im Kreis fahren. Über den Motor Controller (Booster Pack BOOSTXL-DRV8301) steuert das Tiva Board über PWM das Auto. Der Wert kann z.B. durch Tastendruck zwischen 50% und 90% variiert werden.
 
-Das zur Verfügung stehende Booster Pack [BoosterPackXL-DVR8301-CB](http://www.ti.com/tool/BOOSTXL-DRV8301?keyMatch=boostxl%20drv8301&tisearch=Search-EN-Everything) ist für __dreiphasige bürstenlose__ Gleichstrommotoren gebaut. Der Carrera Motor ist aber ein __Bürstenmotor__, darum wird nur eine Phase verwendet. 
+Das zur Verfügung stehende Booster Pack [BoosterPackXL-DVR8301-CB](http://www.ti.com/tool/BOOSTXL-DRV8301?keyMatch=boostxl%20drv8301&tisearch=Search-EN-Everything) ist für __dreiphasige bürstenlose__ Gleichstrommotoren gebaut. Der Carrera Motor ist aber ein __Bürstenmotor__, darum wird nur eine Phase verwendet. Das User Manual für den Motor Controller [8301](http://www.ti.com/lit/ds/slos719f/slos719f.pdf) gibt Aufschluss darüber, wie die Steuerung über PWM und SPI funktioniert.
 
 #Erweiterung
 Sobald die Basisvariante funktioniert, können weitere Schritte zur Verfeinerung des Konzepts unternommen werden.
