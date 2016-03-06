@@ -1,3 +1,5 @@
+Siehe Meilenstein-Liste für die zeitliche Komponente
+
 # Basis
 1. __Steuerung des Autos über PWM__:
   Der Trafo liefert 14,4V, über PWM soll es möglich sein, das Auto mit Leistungswerten zwischen 0 und 100% zu versorgen.   
@@ -13,7 +15,11 @@
   Die Leistungswerte für die nächste Runde werden empfangen und an den PWM Controller übergeben.
 
 # Kommunikation der Komponenten
-Die in "Basis" definierten Komponente müssen miteinander interagieren können und es muss möglich sein, den kompletten Flow der zukünftigen Funktionalität abbilden zu können.
+Die in "Basis" definierten Komponente müssen miteinander interagieren können. Die Daten müssen einmal den Flow durch die komplette Komponenten-Liste schaffen. Hierbei ist der Inhalt der Daten nebensächlich - wesentlich ist die Kommunikation von:
+- Board zu Steuerung
+- Sensorik zu Board
+- Sensorik zu Brain
+- Brain zu Board
 
 # Optimierung der Komponente
 1. __Steuerung des Autos über PWM__:
