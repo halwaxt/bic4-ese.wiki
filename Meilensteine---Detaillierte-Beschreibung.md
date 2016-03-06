@@ -35,7 +35,7 @@ Außerdem soll es möglich sein, die Daten per sofort an die Steuerung weiterzug
 4. __Kommunikation eingehend - Brain (TCP oder UDP)__:
   Zusätzlich zum Umwandeln und Weiterleiten der Daten an die Steuerung ist auch ein Optimierungsprozess umzubauen, der die Daten, gemeinsam mit historischen Daten, in Beziehung setzt und damit neue Daten für die Steuerung definiert. Ein optimaler Algorithmus ist noch nicht notwendig, es soll aber zumindest mit den persistenten Daten von vorhergehenden Runden kombiniert werden.
 
-# Optimierung
+# Finale Verbesserungen
 
 1. __Steuerung des Autos über PWM__:
   Keine weitere Funktion notwendig
