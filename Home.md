@@ -7,4 +7,6 @@ Die Kernkomponenten sind folgende:
 * Sensorik : Siehe [Artikel](https://github.com/halwaxt/bic4-ese/wiki/Sensorik)
 * Brain: Siehe [Artikel](https://github.com/halwaxt/bic4-ese/wiki/Brain)
 
+Eine Übersicht zur Beschreibung der Meilensteine ist [hier](https://github.com/halwaxt/bic4-ese/wiki/Meilensteine---Detaillierte-Beschreibung) verfügbar
+
 
