@@ -1,14 +1,14 @@
-# Leistungssteuerungs-Task an die Leistungssteuerung
+## Leistungssteuerungs-Task an die Leistungssteuerung
 Der Task spricht die Leistungssteuerung mittels PWM an.
 
-# Sensorik zum Sensorik-Verteilungs-Task
+## Sensorik zum Sensorik-Verteilungs-Task
 Die Sensoren lösen GPIO Interrupts aus, die im Sensorik-Verteilungs-Task verarbeitet werden.
 
-# Sensorik-Verteilungs-Task zu Leistungssteuerungs-Task
+## Sensorik-Verteilungs-Task zu Leistungssteuerungs-Task
 Der Task löst einen Interrupt aus, auf den der Leistungssteurungs-Task hört.
 
-# Sensorik-Verteilungs-Task zu Brain
+## Sensorik-Verteilungs-Task zu Brain
 Die Daten werden im Sensorik-Verteilungs-Task gesammelt und beim Auslösen des GPIO Interrupts des Tasters am Board mittles HTTP an das Brain weitergegeben. Die Response wird in eine Queue gelegt.
 
-# Brain zu Leistungssteurungs-Task
+## Brain zu Leistungssteurungs-Task
 Der Leistungssteuerungs-Task horcht auf obige Queue und passt auf dieser Basis die Leistungssteuerung an.
