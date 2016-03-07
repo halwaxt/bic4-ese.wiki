@@ -10,5 +10,5 @@ Der Task löst einen Interrupt aus, auf den der Leistungssteurungs-Task hört.
 ## Sensorik-Verteilungs-Task zu Brain
 Die Daten werden im Sensorik-Verteilungs-Task gesammelt und beim Auslösen des GPIO Interrupts des Tasters am Board mittles HTTP an das Brain weitergegeben. Die Response wird in eine Queue gelegt.
 
-## Brain zu Leistungssteurungs-Task
+## Brain zu Leistungssteuerungs-Task
 Der Leistungssteuerungs-Task horcht auf obige Queue und passt auf dieser Basis die Leistungssteuerung an.
