@@ -12,3 +12,6 @@ Die Daten werden im Sensorik-Verteilungs-Task gesammelt und beim Auslösen des G
 
 ## Brain zu Leistungssteuerungs-Task
 Der Leistungssteuerungs-Task horcht auf obige Queue und passt auf dieser Basis die Leistungssteuerung an.
+
+## Taster zu Brain
+Taster 1 löst bei drücken einen POST /reset Request mittels HTTP an das Brain aus. Taster 2 schiebt die Daten, die der Sensorik-Verteilungs-Task aggregiert hat, via POST /data, ans Brain weiter.
