@@ -16,7 +16,7 @@ Eingangs wurde ein mechanischer Schalter getestet und die Schaltung dafür gebau
 ) gestartet.
 Hierbei wurde der Emitter (Sender) mit Strom versorgt und ein 84 Ohm Widerstand dafür angebracht. Der Detector (Empfänger) wurde mit einem 10k Ohm Widerstand ausgestattet und ebenso mit Strom versorgt.
 Es wurde vorerst ein einfaches Standard-Projekt hergenommen und lediglich ein LED (PF4) sowie ein GPIO-PIN (PF1) - WPD - aktiviert und konfiguriert. Alle 0,1 Sekunden wird der Wert vom PIN gelesen und falls das Infrarot-Signal ankommt das LED zum Leuchten gebracht - andernfalls bleibt es aus.
-In [diesem](https://www.youtube.com/watch?v=9JGBLO2d8rU&feature=youtu.be) Video ist die erfolgreiche Umsetzung demonstriert.
+In [diesem](https://www.youtube.com/watch?v=9JGBLO2d8rU) Video ist die erfolgreiche Umsetzung demonstriert.
 
 ## Weitere Vorgehensweise
 Die Infrarot-Lösung genügt aller Vorraussicht nach den Ansprüchen des Projekts, daher wird in nächster Phase die Umsetzung der Verwendung in einen Task übersetzt und dort getestet. War dies erfolgreich, wird eine zweite Infrarot-Sender und -Empfänger Kombination am Board angebracht und ein erster Versuch unternommen, einen "Sektor" zu implementieren.
