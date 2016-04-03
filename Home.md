@@ -11,4 +11,4 @@ Eine Übersicht zur Beschreibung der Meilensteine ist [hier](https://github.com/
 
 Die Kommunikation zwischen den Komponenten wird [hier](https://github.com/halwaxt/bic4-ese/wiki/Kommunikationsmodelle) kurz beschrieben.
 
-Aktueller Stand 3. April 2016: [Video AC/DC](src="https://onedrive.live.com/embed?cid=ADF7983DBF667D42&resid=ADF7983DBF667D42%2111586&authkey=AC3hiO-qRwBEBac")
+Aktueller Stand 3. April 2016: [Video AC/DC](https://onedrive.live.com/embed?cid=ADF7983DBF667D42&resid=ADF7983DBF667D42%2111586&authkey=AC3hiO-qRwBEBac)
