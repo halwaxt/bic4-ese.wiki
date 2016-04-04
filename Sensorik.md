@@ -19,7 +19,9 @@ Es wurde vorerst ein einfaches Standard-Projekt hergenommen und lediglich ein LE
 In [diesem](https://www.youtube.com/watch?v=9JGBLO2d8rU) Video ist die erfolgreiche Umsetzung demonstriert.
 
 ## Weitere Vorgehensweise
-Die Infrarot-Lösung genügt aller Vorraussicht nach den Ansprüchen des Projekts, daher wird in nächster Phase die Umsetzung der Verwendung in einen Task übersetzt und dort getestet. War dies erfolgreich, wird eine zweite Infrarot-Sender und -Empfänger Kombination am Board angebracht und ein erster Versuch unternommen, einen "Sektor" zu implementieren.
+Die Infrarot-Lösung genügt aller Voraussicht nach den Ansprüchen des Projekts, daher wird in nächster Phase die Umsetzung der Verwendung in einen Task übersetzt und dort getestet. War dies erfolgreich, wird eine zweite Infrarot-Sender und -Empfänger Kombination am Board angebracht und ein erster Versuch unternommen, einen "Sektor" zu implementieren.
 Des weiteren sollte eine Möglichkeit gefunden werden, die Daten nicht nur vom GPIO-Port zu Pollen - sondern ggf. einen Interrupt zu verwenden.
 
+## Update 04.04.2016
+Ab sofort sind zwei Sensor-Paare in Verwendung, die mittles GPIO Interrupt LEDs zum Leuchten bringen. Diese werden bereits in Tasks abgehandelt und schreiben Daten in eine Queue - die vom UART ausgelesen wird. Noch zu machen ist eine Kalkulation der Dauer für einen Sektor.
 
