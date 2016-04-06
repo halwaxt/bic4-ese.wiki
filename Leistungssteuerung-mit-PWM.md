@@ -10,12 +10,10 @@ Das zur Verfügung stehende Booster Pack [BoosterPackXL-DVR8301-CB](http://www.t
 
 Da die Carrera go!!! Bahn Bürstenmotore verwendet, reicht die Ansteuerung einer Phase aus. Die Betriebsspannung wird als Differenz zwischen dem Ausgang __A__ zu common ground verwendet.
 
-Der Motor wird mit einer PWM von 10ms betrieben.
+Der Motor wird mit einer PWM von 10ms betrieben. Diese Periode kann sicher noch verändert werden (etwa auf 50 bzw. 100ms).
 
-![eee](https://onedrive.live.com/redir?resid=ADF7983DBF667D42!11642&authkey=!APsunPDiuBkHOTc&v=3&ithint=photo%2cjpg)
-![ds](https://onedrive.live.com/redir?resid=ADF7983DBF667D42!11639&authkey=!AKcLFJABXZ0X5hU&v=3&ithint=photo%2cjpg)
-
-
+![Tiva Board](https://onedrive.live.com/redir?resid=ADF7983DBF667D42!11642&authkey=!APsunPDiuBkHOTc&v=3&ithint=photo%2cjpg)
+![Bahnanschlüsse](https://onedrive.live.com/redir?resid=ADF7983DBF667D42!11639&authkey=!AKcLFJABXZ0X5hU&v=3&ithint=photo%2cjpg)
 
 #Erweiterung
 Sobald die Basisvariante funktioniert, können weitere Schritte zur Verfeinerung des Konzepts unternommen werden.
