@@ -12,6 +12,8 @@ Da die Carrera go!!! Bahn Bürstenmotore verwendet, reicht die Ansteuerung einer
 
 Der Motor wird mit einer PWM von 10ms betrieben.
 
+![Tiva Board mit Anschlüssen für Betriebsspannung und Motor](https://onedrive.live.com/redir?resid=ADF7983DBF667D42!11642&authkey=!APsunPDiuBkHOTc&v=3&ithint=photo%2cjpg)
+
 
 
 #Erweiterung
