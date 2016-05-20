@@ -35,4 +35,6 @@ Sensor5: PortK - Pin6
 Sensor6: PortK - Pin7
 Sobald einer der Interrupts auslöst, wird die korrespondierende Sektor-ID in die sectorIndexMailbox geschickt. Die Leistungssteuerung horcht auf diese Mailbox und schaltet, sobald ein Interrupt ausgelöst wurde, zum dazugehörigen Index in der aktuell verfügbaren Steuerungsdefinition (Ein Array, welches für jeden Sektor einen bestimmten Wert hinterlegt hat der dafür verwendet wird, um die Leistungssteuerung dahingehend anzupassen).
 Zusätzlich zu obiger Mailbox muss noch eine weitere Information weitergetragen werden: Es ist notwendig jeden Sektorzeit mittels HTTP (so der aktuelle Plan) an das "Brain" zu übertragen. Es werden also keine kompletten Runden(-zeiten), sondern jeweils die Information für den zuletzt ausgelösten Interrupt übertragen. Dass hat den Vorteil, dass bei einem fehlerhaften Interrupt trotzdem der darauffolgende auslöst und die Information weiterschickt. Das Brain hat anschließend die Möglichkeit zu entscheiden was mit dieser Information passiert.
+Mittels Clock-Task wird sichergestellt dass eine genaue Feststellung der eigentlichen Sektorzeit möglich ist. Der Clocktask löst alle 1/100sec aus und zählt eine Variable hoch, die anschließend im ms-Bereich die Sektorzeit definiert.
+Um das eigentliche "Timestamping" kümmert sich anschließend aus Performance- und Einfachheitsgründen das Brain.
 
