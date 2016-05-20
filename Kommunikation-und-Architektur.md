@@ -18,3 +18,12 @@ Taster 1 löst bei drücken einen POST /reset Request mittels HTTP an das Brain 
 
 ## Update vom 20.05.2016
 ![Kommunikation und Architektur](http://s32.postimg.org/e7g96ki4j/ese_archi_page_001.jpg)
+
+Das obige Bild zeigt die Architektur und dazugehörig die verwendeten Kommunikationsmodelle. Eine kurze Beschreibung zu den Prozessen folgt hier:
+* Ein klassischer GPIO Interrupt wird bei dem durchbrechen von Sensoren ausgelöst. Dieser löst wiederum ein "Posten" in die SectorIndexMailbox aus. Zusätzlich wird eine erweiterte Information (siehe Brain) per HTTP an das Brain weitergeleitet
+* Der TrackSupervisor "Pendet" auf die SectorIndexMailbox und schaltet (errechnet) auf den jeweiligen Power-Wert des übertragenen Sektors weiter.
+* Dieser Sektor-Wert wird vom Tracksupervisor in die PWM-Mailbox "gepostet".
+* Der PWM-Controller-Task horch auf die PWM-Mailbox und korrigiert bei einem neuen Wert die Steuerung auf eben diesen
+* Das Brain für Berechnung durch und entscheidet zu einem bestimmten Zeitpunkt neue Werte an den Tracksupervisor zu übertragen. Hierzu wird in eine SectorIndexPowerQueue gepostet.
+* Auf diese SectorIndexPowerQueue pendet der TrackSupervisor. Bei Information wird die Information zu den Power-Werten upgedatet.
+* Der TrackSupervisor schaltet jeweils nach Ende einer Runde (erreichen des letzten Sektors) zwischen zwei Speicherzielen hin und her und kann somit sicherstellen dass im Laufe einer Runde keine neuen Daten eingespielt werden können.
