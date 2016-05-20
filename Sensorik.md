@@ -25,3 +25,14 @@ Des weiteren sollte eine Möglichkeit gefunden werden, die Daten nicht nur vom G
 ## Update 04.04.2016
 Ab sofort sind zwei Sensor-Paare in Verwendung, die mittles GPIO Interrupt LEDs zum Leuchten bringen. Diese werden bereits in Tasks abgehandelt und schreiben Daten in eine Queue - die vom UART ausgelesen wird. Noch zu machen ist eine Kalkulation der Dauer für einen Sektor.
 
+## Update 20.05.2016
+Es ist nun genügend "Hardware" vorhanden und bis zu 6 Sensoren auf der Bahn zu platzieren. Der Code wurde dahingehend optimiert dass kein "Prellen" der Sensoren mehr möglich ist. Der Interrupt ist auf Falling Edge eingestellt. Auch auf dem Board wurden die notwendigen Port umkonfiguriert und reserviert:
+Sensor1: PortH - Pin0
+Sensor2: PortH - Pin1
+Sensor3: PortK - Pin4
+Sensor4: PortK - Pin5
+Sensor5: PortK - Pin6
+Sensor6: PortK - Pin7
+Sobald einer der Interrupts auslöst, wird die korrespondierende Sektor-ID in die sectorIndexMailbox geschickt. Die Leistungssteuerung horcht auf diese Mailbox und schaltet, sobald ein Interrupt ausgelöst wurde, zum dazugehörigen Index in der aktuell verfügbaren Steuerungsdefinition (Ein Array, welches für jeden Sektor einen bestimmten Wert hinterlegt hat der dafür verwendet wird, um die Leistungssteuerung dahingehend anzupassen).
+Zusätzlich zu obiger Mailbox muss noch eine weitere Information weitergetragen werden: Es ist notwendig jeden Sektorzeit mittels HTTP (so der aktuelle Plan) an das "Brain" zu übertragen. Es werden also keine kompletten Runden(-zeiten), sondern jeweils die Information für den zuletzt ausgelösten Interrupt übertragen. Dass hat den Vorteil, dass bei einem fehlerhaften Interrupt trotzdem der darauffolgende auslöst und die Information weiterschickt. Das Brain hat anschließend die Möglichkeit zu entscheiden was mit dieser Information passiert.
+
