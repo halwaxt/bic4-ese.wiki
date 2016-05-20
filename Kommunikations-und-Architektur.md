@@ -15,3 +15,6 @@ Der Leistungssteuerungs-Task horcht auf obige Queue und passt auf dieser Basis d
 
 ## Taster zu Brain
 Taster 1 löst bei drücken einen POST /reset Request mittels HTTP an das Brain aus. Taster 2 schiebt die Daten, die der Sensorik-Verteilungs-Task aggregiert hat, via POST /data, ans Brain weiter.
+
+## Update vom 20.05.2016
+
