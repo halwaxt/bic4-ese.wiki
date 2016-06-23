@@ -39,3 +39,32 @@ Basierend auf dem Update vom 20.05.2016 wurde eine Schnittstelle (NodeJS Applika
 Außerdem wurde eine weitere NodeJS Applikation entwickelt, über die testweise Runden, die aus einem Pool von fix hinterlegten Runden in einer NoSQL Datenbank (MongoDB) gezogen werden, periodisch an das Board (per UDP Broadcast) versendet werden. Das Board (konkret der Receiver) reagiert auf diese Messages und informiert den Track-Supervisor über die neuen Power Values.
 Da es aus Zeitgründen nichtmehr möglich war, einen eigentlichen Algorithmus für die Berechnung von Power Values zu implementiert, wurde eine alternative entwickelt:
 Über die bereits angesprochene GUI hat der Benutzer die Möglichkeit, Power Values pro Sektor zu hinterlegen und diese per OK an das Board zu übermitteln. Auch hier wird die Information per UDP Broadcast an das Board gesendet und vom Receiver entgegengenommen.
+
+# Code-Passagen
+Der hier ersichtliche Code beschreibt die Prozesse nur grob und ist in seiner Einheit nicht vollständig und daher auch nicht ausführbar.
+
+## Empfangen 
+```javascript
+var SERVER_PORT = 55555;
+var BROADCAST_ADDR = "255.255.255.255";
+var dgram = require('dgram');
+var udpServer = dgram.createSocket('udp4');
+
+udpServer.bind(SERVER_PORT);
+
+udpServer.on('listening', function () {
+    var address = udpServer.address();
+    console.log('UDP Server listening on ' + address.address + ":" + address.port);
+    udpServer.setBroadcast(true);
+});
+
+udpServer.on('message', function (message, rinfo) {
+    // message is the received message of the udp broadcast
+});
+```
+
+## Versenden 
+* Dummy-Daten aus der DB
+* Vom Benutzer eingegebene Daten
+
+## Persistieren
