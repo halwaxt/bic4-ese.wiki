@@ -65,6 +65,36 @@ udpServer.on('message', function (message, rinfo) {
 
 ## Versenden 
 * Dummy-Daten aus der DB
+```javascript
+var PORT = 44444;
+var BROADCAST_ADDR = "255.255.255.255";
+var dgram = require('dgram');
+var client = dgram.createSocket("udp4");
+
+client.bind(function() {
+    client.setBroadcast(true);
+    // ...
+    setInterval(broadcastNew, 5000);
+});
+
+// ...
+function broadcastNew() {
+    // ...
+    RoundModel.find({"roundId": pad(i, 3).toString()}, function (err, docs) {
+        i++;
+        var message = docs[0].id + ";" + docs[0].powerValue + ";" +
+        docs[1].id + ";" + docs[1].powerValue + ";" + docs[0].roundId + ";";
+        client.send(message, 0, message.length, PORT, BROADCAST_ADDR, function() {
+            console.log("Sent '" + message + "' - " + new Date());
+        });
+    });
+}
+```
+
 * Vom Benutzer eingegebene Daten
+```javascript
+```
 
 ## Persistieren
+```javascript
+```
