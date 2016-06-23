@@ -64,7 +64,6 @@ udpServer.on('message', function (message, rinfo) {
 ```
 
 ## Versenden 
-* Dummy-Daten aus der DB
 ```javascript
 var PORT = 44444;
 var BROADCAST_ADDR = "255.255.255.255";
@@ -91,10 +90,37 @@ function broadcastNew() {
 }
 ```
 
-* Vom Benutzer eingegebene Daten
-```javascript
-```
-
 ## Persistieren
 ```javascript
+client.on('message', function (message, rinfo) {
+    if (message.toString() !== "WELCOME!") {
+        var prevTicks = -1
+
+        buffer = Buffer.from(message);
+        eseData = new EseModel();
+        eseData.id = buffer.readInt32BE();
+        eseData.ticks = buffer.readInt32BE(4);
+        eseData.roundInformation = buffer.readInt32BE(8);
+        eseData.powerValue = buffer.readInt32BE(12);
+
+        prevTicks = getPreviousTickCount(eseData.id)
+        var sectorData1 = {}
+        sectorData1.sectorId = eseData.id
+        sectorData1.sectorPower = eseData.powerValue
+        sectorData1.sectorTime = eseData.ticks - prevTicks
+        sectorData1.ticks = eseData.ticks
+        sectorCache[sectorData1.sectorId] = sectorData1
+
+        eseData.sectorTime = sectorData1.sectorTime
+
+        if (prevTicks > 0) {
+            eseData.save(function (err) {
+                if (err) {
+                    console.log("err=", err);
+                }
+            });
+        }
+   // ...
+   }
+});
 ```
