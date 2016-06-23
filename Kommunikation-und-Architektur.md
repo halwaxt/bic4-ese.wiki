@@ -33,3 +33,33 @@ Das obige Bild zeigt die Architektur und dazugehörig die verwendeten Kommunikat
 * Auf diese SectorIndexPowerQueue pendet der Track-Supervisor. Bei Information wird die Information zu den Power-Werten upgedatet.
 
 # Code-Passagen
+Der hier ersichtliche Code beschreibt die Prozesse nur grob und ist in seiner Einheit nicht vollständig und daher auch nicht ausführbar.
+
+## Leistungssteuerungs-Task an die Leistungssteuerung
+```c
+// ...
+while (1) {
+   if (Mailbox_pend(globalCommInfrastructure.sectorIndexMailbox, &sectorIndex, BIOS_WAIT_FOREVER)) {
+      currentPowerValue = sectorPower[sectorIndex];
+      if (! Mailbox_post(globalCommInfrastructure.pwmMailbox, &currentPowerValue, BIOS_NO_WAIT)) {
+         System_printf("Could not post to pwmMailbox.\n");
+         System_flush();
+      } else {
+         System_printf("Move to .. %d - use %d\n", sectorIndex, currentPowerValue);
+         System_flush();
+      }
+   }
+} 
+// ...
+```
+```c
+// ...
+while (1) {
+   if (Mailbox_pend(globalCommInfrastructure.pwmMailbox, &duty, BIOS_WAIT_FOREVER)) {
+      System_printf("Use: %d\n", duty);
+      System_flush();
+      PWM_setDuty(pwmHandle, duty);
+   }
+}
+// ...
+```
