@@ -3,7 +3,7 @@
 Ziel des Projekts AC/DC ist die Steuerung einer Carrera Go Bahn mit einem Tiva C Board. Über Infrarot-Sensoren soll ermittelt werden, wo auf der Bahn sich das Auto befindet und wie lange es für einen Sektor (Abstand zwischen zweiter Sensoren) braucht. Durch einen magischen Optimierungsprozess wird eine mögliche Optimierung der Sektor (und damit Rundenzeit) errechnet und die Power des Autos dahingehend gesteuert.
 
 Die Kernkomponenten sind folgende:
-* Leistungssteurung: Diese erfolgt mittels PWM. Siehe [Artikel](https://github.com/halwaxt/bic4-ese/wiki/Leistungssteuerung-mit-PWM)
+* Leistungssteuerung: Diese erfolgt mittels PWM. Siehe [Artikel](https://github.com/halwaxt/bic4-ese/wiki/Leistungssteuerung-mit-PWM)
 * Sensorik : Siehe [Artikel](https://github.com/halwaxt/bic4-ese/wiki/Sensorik)
 * Brain: Siehe [Artikel](https://github.com/halwaxt/bic4-ese/wiki/Brain)
 
