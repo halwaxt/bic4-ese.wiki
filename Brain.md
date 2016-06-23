@@ -39,6 +39,7 @@ Basierend auf dem Update vom 20.05.2016 wurde eine Schnittstelle (NodeJS Applika
 Außerdem wurde eine weitere NodeJS Applikation entwickelt, über die testweise Runden, die aus einem Pool von fix hinterlegten Runden in einer NoSQL Datenbank (MongoDB) gezogen werden, periodisch an das Board (per UDP Broadcast) versendet werden. Das Board (konkret der Receiver) reagiert auf diese Messages und informiert den Track-Supervisor über die neuen Power Values.
 Da es aus Zeitgründen nichtmehr möglich war, einen eigentlichen Algorithmus für die Berechnung von Power Values zu implementiert, wurde eine alternative entwickelt:
 Über die bereits angesprochene GUI hat der Benutzer die Möglichkeit, Power Values pro Sektor zu hinterlegen und diese per OK an das Board zu übermitteln. Auch hier wird die Information per UDP Broadcast an das Board gesendet und vom Receiver entgegengenommen.
+
 ![GUI](https://cloud.githubusercontent.com/assets/11660224/16304823/72df7f7e-3957-11e6-9c94-ca8c6108ade0.png)
 
 
