@@ -5,8 +5,14 @@ Die Sensor-Daten werden im "Sensor Reader" gehalten und mit den Timestamps anger
 ## Basisfunktionalität
 Als Minimum ist es notwendig dass der "Sensor Reader" die Daten vom Interrupt des Sensors pollt. Der Interrupt wird gleichzeitig an den PWM Controller weitergegeben. Danach erfolgt via UDP eine Weiterleitung der Rundenzeit (siehe oben) an das Brain. Im ersten Schritt reicht es auch, den Sensoren-Werte an zB einen UART Task weiterzugeben.
 
+### Ergebnis
+Wurde umgesetzt.
+
 ## Erweiterte Funktionalität
 Bei erfolgreicher Umsetzung der Basisfunktionalität ist es wünschenswert mehrere Sensoren auf der Bahn anzubringen, um die den PWM Controller differenzierter ansteuern zu können. In diesem Fall wird auf den Interrupt genauso "gehorcht", aber es werden die Sensoren-Werte gehalten, bis via GPIO Button ein "Start" signalisiert wird - oder der zuvor markierte, letzte Sektor erreicht wurde. Danach werden die Sensoren-Werte wie beschrieben angereichert und in Array-Form ans Brain weitergegeben. Auch hier ist ein UART Task, der die Werte in Empfang nimmt, kein Nachteil.
+
+### Ergebnis
+Keine Einbeziehung der GPIO Buttons.
 
 # Umsetzung
 Hier wird die Umsetzung, die darin entstandenen Probleme und etwaige Adaptierungen an der eigentlichen Idee (siehe oben) erörtert
