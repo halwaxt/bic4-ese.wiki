@@ -10,7 +10,7 @@ Die Basisfunktionalität wurde wie beschrieben umgesetzt
 In weiterer Folge wird der Algorithmus des "Brains" erweitert. Die eingehenden Daten werden zusammen mit den persistierten Daten der letzten Runden in Kontext gesetzt und es wird ein neuer "Rundenvorschlag" ausgearbeitet, der die Rundenzeit verbessern soll. Diese Daten werden, wie schon oben, an den "Empfänger"-Endpoint weitergeleitet.
 Es sollen zwei Modi verfügbar sein - aggressiv und defensiv (siehe [Meilensteine)](https://github.com/halwaxt/bic4-ese/wiki/Meilensteine---Detaillierte-Beschreibung)).
 ## Ergebnis
-Siehe Update(s) unten
+Siehe Endergebnis unten
 
 # Perfektionierte Funktionalität
 Wenn es möglich ist, die Daten von vorherigen erfolgreichen und nicht-erfolgreichen Sektorzeiten in den nächsten "Versuch" einzurechen ist darauf aufbauend die Abhängigkeit von Sektoren zu beachten. Wie in der [Meilensteine)](https://github.com/halwaxt/bic4-ese/wiki/Meilensteine---Detaillierte-Beschreibung) schon kurz angeschnitten ist es möglich, dass Sektor C mit einer Maximal-Leistung von 70% passierbar ist, darauf aufbauend Sektor D allerdings mit maximal 30% passiert werden kann (=Durchschnitt 50% - bei selber Länge). Falls es aber möglich ist, zB Sektor C nur mit 60% zu passieren - dafür aber Sektor D mit 45% möglich ist (=Durchschnitt ~53%) wäre dieser der bessere Ansatz. Hierbei muss auch auf die "erwartete" und gegeben Länge der Sektoren (und der Sektorkombination) geachtet werden. Obiger Ansatz ist zB nicht besser, wenn Sektor C doppelt so lang wie Sektor D ist (erster Ansatz: 1*70 + 0,5*30 = ~43% - zweiter Ansatz: 1*60 + 0,5*45 = ~42%)
