@@ -1,3 +1,5 @@
+# Kommunkationskomponenten
+
 ## Leistungssteuerungs-Task an die Leistungssteuerung
 Der Task spricht die Leistungssteuerung mittels PWM an.
 
@@ -29,3 +31,5 @@ Das obige Bild zeigt die Architektur und dazugehörig die verwendeten Kommunikat
 * Der PWM-Controller-Task horch auf die PWM-Mailbox und korrigiert bei einem neuen Wert die Steuerung auf eben diesen
 * Das Brain für Berechnung durch und entscheidet zu einem bestimmten Zeitpunkt neue Werte an den Track-Supervisor zu übertragen. Hierzu wird in eine SectorIndexPowerQueue gepostet.
 * Auf diese SectorIndexPowerQueue pendet der Track-Supervisor. Bei Information wird die Information zu den Power-Werten upgedatet.
+
+# Code-Passagen
