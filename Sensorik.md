@@ -44,3 +44,44 @@ Zusätzlich zu obiger Mailbox muss noch eine weitere Information weitergetragen 
 Mittels Clock-Task wird sichergestellt dass eine genaue Feststellung der eigentlichen Sektorzeit möglich ist. Der Clocktask löst alle 1/100sec aus und zählt eine Variable hoch, die anschließend im ms-Bereich die Sektorzeit definiert.
 Um das eigentliche "Timestamping" kümmert sich anschließend aus Performance- und Einfachheitsgründen das Brain.
 
+# Code-Passagen
+Der hier ersichtliche Code beschreibt die Prozesse nur grob und ist in seiner Einheit nicht vollständig und daher auch nicht ausführbar.
+
+## Set-Up
+```c
+// ...
+void initialize_IR() {
+   /// GPIOPinTypeGPIOInput(GPIO_PORTF_BASE, GPIO_PIN_1);
+   // GPIOPinTypeGPIOInput(GPIO_PORTF_BASE, GPIO_PIN_2);
+   GPIOPadConfigSet(GPIO_PORTF_BASE, GPIO_PIN_1, GPIO_STRENGTH_2MA, GPIO_PIN_TYPE_STD_WPD);
+   GPIOPadConfigSet(GPIO_PORTF_BASE, GPIO_PIN_2, GPIO_STRENGTH_2MA, GPIO_PIN_TYPE_STD_WPD);
+   GPIOPadConfigSet(GPIO_PORTH_BASE, GPIO_PIN_0, GPIO_STRENGTH_2MA, GPIO_PIN_TYPE_STD_WPD); // SEKTOR 1
+   GPIOPadConfigSet(GPIO_PORTH_BASE, GPIO_PIN_1, GPIO_STRENGTH_2MA, GPIO_PIN_TYPE_STD_WPD); // SEKTOR 2
+   GPIOPadConfigSet(GPIO_PORTK_BASE, GPIO_PIN_4, GPIO_STRENGTH_2MA, GPIO_PIN_TYPE_STD_WPD); // SEKTOR 3
+   GPIOPadConfigSet(GPIO_PORTK_BASE, GPIO_PIN_5, GPIO_STRENGTH_2MA, GPIO_PIN_TYPE_STD_WPD); // SEKTOR 4
+   GPIOPadConfigSet(GPIO_PORTK_BASE, GPIO_PIN_6, GPIO_STRENGTH_2MA, GPIO_PIN_TYPE_STD_WPD); // SEKTOR 5
+   GPIOPadConfigSet(GPIO_PORTK_BASE, GPIO_PIN_7, GPIO_STRENGTH_2MA, GPIO_PIN_TYPE_STD_WPD); // SEKTOR 6
+}
+
+// ...
+```
+
+## Interrupts
+```c
+// ...
+void isr_3_6_sensor_method(UArg arg0) {
+   state = GPIOIntStatus(GPIO_PORTK_BASE, true);
+   GPIOIntClear(GPIO_PORTK_BASE,
+   GPIO_INT_PIN_4 | GPIO_INT_PIN_5 | GPIO_INT_PIN_6 | GPIO_INT_PIN_7);
+
+   snprintf(key_string, KEY_MAX_LENGTH, "%c%d", 'K', state);
+   if ((hashmap_get(mymap, key_string, (void**) (&value)) == 0) && possibleDebounce()) {
+      setTickVariables();
+      System_printf("Finished Sektor %d\n", value->number);
+      postSectorIndexEvent(&(value->number));
+      postSectorDataEvent(value->number, (uint32_t) 0, (uint32_t) 0);
+   }
+}
+// ...
+```
+
